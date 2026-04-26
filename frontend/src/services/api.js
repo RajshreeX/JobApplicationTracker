@@ -1,5 +1,5 @@
-const BASE_URL = "http://localhost:5000/api/applications";
-const AUTH_URL = "http://localhost:5000/api/auth";
+const BASE_URL = "https://jobapplicationtracker-1-uy8v.onrender.com/api/applications";
+const AUTH_URL = "https://jobapplicationtracker-1-uy8v.onrender.com/api/auth";
 
 const getToken = () => localStorage.getItem("token");
 
