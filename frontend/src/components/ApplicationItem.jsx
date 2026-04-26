@@ -16,19 +16,39 @@ const ApplicationItem = ({ application, onChange }) => {
     onChange();
   };
 
+  const getStatusClass = (status) => {
+    return status.toLowerCase();
+  };
+
   return (
-    <li>
-      <strong>{application.company}</strong> — {application.role}
-      <span>{application.source}</span>
-      <br />
-      <select value={application.status} onChange={handleStatusChange}>
-        <option>Applied</option>
-        <option>Interview</option>
-        <option>Offer</option>
-        <option>Rejected</option>
-      </select>
-      <button onClick={handleDelete}>Delete</button>
-    </li>
+    <div className="card">
+    
+      <div className="card-info">
+        <strong>{application.company}</strong>
+        <span>{application.role}</span>
+        <small>{application.source}</small>
+
+        {application.notes && (
+          <p className="notes">{application.notes}</p>
+        )}
+
+        <span className={`status ${getStatusClass(application.status)}`}>
+          {application.status}
+        </span>
+      </div>
+
+      <div>
+        <select value={application.status} onChange={handleStatusChange}>
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Offer</option>
+          <option>Rejected</option>
+        </select>
+
+        <button onClick={handleDelete}>Delete</button>
+      </div>
+
+    </div>
   );
 };
 

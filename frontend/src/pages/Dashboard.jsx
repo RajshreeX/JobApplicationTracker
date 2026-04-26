@@ -36,16 +36,16 @@ const Dashboard = () => {
     };
 
   return (
-    <div>
+    <div className="container">
       <button onClick={handleLogout}>Logout</button>
         <h1>Job Application Tracker</h1>
-        <div style={{ display: "flex", gap: "15px" }}>
-  <div>Total: {stats.total}</div>
-  <div>Applied: {stats.applied}</div>
-  <div>Interview: {stats.interview}</div>
-  <div>Offer: {stats.offer}</div>
-  <div>Rejected: {stats.rejected}</div>
-</div>
+        <div className="stats">
+          <div className="stat-box">Total: {stats.total}</div>
+          <div className="stat-box">Applied: {stats.applied}</div>
+          <div className="stat-box">Interview: {stats.interview}</div>
+          <div className="stat-box">Offer: {stats.offer}</div>
+          <div className="stat-box">Rejected: {stats.rejected}</div>
+        </div>
         <select onChange={(e) => setFilterStatus(e.target.value)}>
             <option>All</option>
             <option>Applied</option>
