@@ -19,6 +19,7 @@ const ApplicationItem = ({ application, onChange }) => {
   return (
     <li>
       <strong>{application.company}</strong> — {application.role}
+      <span>{application.source}</span>
       <br />
       <select value={application.status} onChange={handleStatusChange}>
         <option>Applied</option>

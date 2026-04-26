@@ -12,6 +12,11 @@ const Dashboard = () => {
     setApplications(data);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.reload();
+  };
+
   useEffect(() => {
     fetchApplications();
   }, []);
@@ -24,6 +29,7 @@ const Dashboard = () => {
 
   return (
     <div>
+      <button onClick={handleLogout}>Logout</button>
         <h1>Job Application Tracker</h1>
         <select onChange={(e) => setFilterStatus(e.target.value)}>
             <option>All</option>
