@@ -56,3 +56,14 @@ export const deleteApplication = async (id) => {
   });
   return res.json();
 };
+
+export const registerUser = async (data) => {
+  const res = await fetch(`${AUTH_URL}/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+  return res.json();
+};
