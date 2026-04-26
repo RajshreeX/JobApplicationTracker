@@ -4,6 +4,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import applicationRoutes from "./routes/applications.js";
 import dotenv from "dotenv";
+import authRoutes from "./routes/auth.js";
 
 dotenv.config();
 const app = express();
@@ -18,6 +19,7 @@ app.use(express.json()); // Parse JSON bodies
 
 // Routes
 app.use("/api/applications", applicationRoutes);
+app.use("/api/auth", authRoutes);
 
 // Start server
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

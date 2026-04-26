@@ -28,19 +28,32 @@ const ApplicationForm = ({ onAdd }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input name="company" placeholder="Company" onChange={handleChange} value={formData.company} required />
-      <input name="role" placeholder="Role" onChange={handleChange} value={formData.role} required />
-      <input name="source" placeholder="Source" onChange={handleChange} value={formData.source} required />
-      <select name="status" onChange={handleChange} value={formData.status}>
-        <option>Applied</option>
-        <option>Interview</option>
-        <option>Offer</option>
-        <option>Rejected</option>
-      </select>
-      <textarea name="notes" placeholder="Notes" onChange={handleChange} value={formData.notes}></textarea>
-      <button type="submit">Add Application</button>
-    </form>
+<form className="card form" onSubmit={handleSubmit}>
+  
+  {/* Row 1 */}
+  <input name="company" placeholder="Company" onChange={handleChange} required />
+  <input name="role" placeholder="Role" onChange={handleChange} required />
+  <input name="source" placeholder="Source" onChange={handleChange} />
+  
+  <select name="status" onChange={handleChange}>
+    <option>Applied</option>
+    <option>Interview</option>
+    <option>Offer</option>
+    <option>Rejected</option>
+  </select>
+
+  {/* Row 2 (FULL WIDTH) */}
+  <textarea
+    name="notes"
+    placeholder="Notes"
+    onChange={handleChange}
+    className="notes-input"
+  />
+
+  {/* Button */}
+  <button type="submit">Add</button>
+
+</form>
   );
 };
 
