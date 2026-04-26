@@ -28,13 +28,16 @@ const Register = ({ onSwitch }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div className="auth-container">
+    <form className="auth-card" onSubmit={handleSubmit}>
+        <h2>Create Account</h2>
       <input name="name" placeholder="Name" onChange={handleChange} required />
       <input name="email" placeholder="Email" onChange={handleChange} required />
       <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
       <button type="submit">Register</button>
-      <p onClick={onSwitch}>Already have an account? Login</p>
+      <p className="auth-switch" onClick={onSwitch}>Already have an account? Login</p>
     </form>
+    </div>
   );
 };
 

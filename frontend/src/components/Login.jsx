@@ -24,15 +24,18 @@ const Login = ({ onLogin, onSwitch }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div className="auth-container">
+    <form className="auth-card" onSubmit={handleSubmit}>
+      <h2>Login</h2>
       <input name="email" placeholder="Email" onChange={handleChange} required />
       <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
       <button type="submit">Login</button>
 
-      <p onClick={onSwitch} style={{ cursor: "pointer", color: "blue" }}>
+      <p className="auth-switch" onClick={onSwitch} style={{ cursor: "pointer", color: "blue" }}>
         New user? Register
       </p>
     </form>
+    </div>
   );
 };
 
